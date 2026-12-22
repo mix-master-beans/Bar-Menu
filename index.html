@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mix Master Beanz – Home Bar Menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Jost:wght@300;400&display=swap">
+<style>
+:root{--bg:#faf6ee;--ink:#2a2420;--gold:#9a7b3c;--mut:#6d6256;--line:#d9cdb4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14110f;--ink:#efe6d6;--gold:#c9a45c;--mut:#a39886;--line:#3a3128;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14110f;--ink:#efe6d6;--gold:#c9a45c;--mut:#a39886;--line:#3a3128;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.5 Jost,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:40px 22px 60px}
+header{text-align:center;margin-bottom:34px}
+h1{font:600 clamp(36px,8vw,64px)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;margin:0;color:var(--gold);text-transform:uppercase}
+.sub{font:italic 400 20px "Cormorant Garamond",Georgia,serif;margin:8px 0 0}
+.rule{width:80px;height:1px;background:var(--gold);margin:18px auto}
+.legend{font-size:13px;color:var(--mut);letter-spacing:.08em}
+nav{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+nav a{color:var(--mut);text-decoration:none}
+h2{font:600 30px "Cormorant Garamond",Georgia,serif;color:var(--gold);text-align:center;margin:46px 0 4px;letter-spacing:.1em;text-transform:uppercase}
+h2::after{content:"";display:block;width:50px;height:1px;background:var(--gold);margin:10px auto 22px}
+.g{columns:3 230px;column-gap:44px}
+.d{break-inside:avoid;margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+h3{font:600 21px "Cormorant Garamond",Georgia,serif;margin:0 0 3px}
+.i{margin:0;font-size:14px}
+.n{margin:4px 0 0;font:italic 400 16px "Cormorant Garamond",Georgia,serif;color:var(--mut)}
+footer{margin-top:50px;text-align:center;font-size:13px;color:var(--mut)}
+@media print{:root{--bg:#fff;--ink:#222;--gold:#8a6d2f;--mut:#555;--line:#ccc}main{padding:0}h2{break-after:avoid}nav{display:none}}
+</style></head><body><main>
+<header><h1>Mix Master Beanz</h1><p class="sub">The Home Bar Menu</p><div class="rule"></div>
+<div class="legend">( * Contains raw egg )</div><nav id="nav"></nav></header>
+<div id="menu"></div>
+<footer><div class="rule"></div>Mama Juana is a rum-based herbal liqueur from the Dominican Republic.<br>Please drink responsibly. Cheers!</footer>
+</main>
+<script>
+var R={"{M}":"Mama Juana","{E}":"Earl Grey simple syrup","{G}":"Grand Marnier","{F}":"Fernet-Branca","{D}":"Domaine de Canton","{A}":"Angostura bitters","{S}":"Mama Juana bitters"};
+var C=[
+["Mama Juana",[
+"Cranchella|2 oz {M}; ½ oz {E}; dab of honey; lime, lemon and orange wedges|Top with hot water. Garnish with a cinnamon stick.",
+"Mama’s Old Fashioned|2 oz {M}; ½ oz {E}; 3 dashes coco bitters|Garnish with a bourbon cherry.",
+"Mama Colada|2 oz {M}; 1 oz cream of coconut; 1½ oz pineapple juice; squeeze of ½ lime|Shake well with ice and strain over crushed ice. Garnish with mint leaves.",
+"Mama’s Daiquiri|2 oz {M}; ¾ oz simple syrup; juice of ½ lime; 1 dash {A}|",
+"Spanish Fly|2 oz {M}; ½ oz {E}; 3 dashes cocoa bitters|Garnish with an orange peel.",
+"Mama Tinto|2 oz {M}; 2 squirts {A}; Fresca to top|Build in a large glass with ice. Garnish with a lemon wheel.",
+"Piña Juana *|2 oz {M}; 1 oz pineapple juice; ¾ oz coconut Malibu; ¼ oz dry vermouth; 1 egg|Shake with ice and pour over crushed ice. Top the foam with 1 dash {A}. Garnish with a pineapple wedge.",
+"Latin Lover|2 oz {M}; 1 oz {G}; ¼ oz lemon juice; ¼ oz {E}|Shake with ice. Serve in a martini glass or over large ice. Garnish with a lemon peel and a moonshine cherry on a toothpick.",
+"Mamaquito|1 tbsp condensed milk; 1 oz {M}; 1 oz espresso; frothed milk to top|Layer each ingredient. Garnish with lemon zest and cinnamon.",
+"Mamajillo|2 oz {M} (in place of Licor 43); 1 oz espresso; ½ oz Kahlúa|Garnish with an orange peel.",
+"Sunny Delight|1 oz {M}; 1 oz dry vermouth; 1 oz {G}; soda to top|Garnish with an orange wheel.",
+"Apple Pie|2 oz {M}; 1 oz butter ripple schnapps; 1 oz apple juice or cider|Dip the glass in caramel sauce and sea salt. Garnish with thin apple slices.",
+"Ginger Snap|2 oz {M} over ice; ginger beer to top; 1 dash natural vanilla; 1 dash {A}|Garnish with nutmeg.",
+"Dominican Sour *|1½ oz {M}; ½ oz rye; juice of ½ lemon; 1 oz orgeat or {E}; 1 egg|Shake with ice and pour over a large ice cube. Top with 1 dash {A}. Garnish with a lemon peel twist."]],
+["Mezcal",[
+"Coco Loco|1 oz mezcal; 1 oz port; 4 dashes chocolate bitters|Shake and pour over large ice.",
+"Cohiba|1½ oz mezcal; ¼ oz orgeat; ½ oz Howler Head bourbon; ⅛ oz {F}; 1 dash coco bitters|Shake with ice and strain into a coupe. Garnish with a Cohiba cigar.",
+"Roasted Marshmallow|1½ oz mezcal; ¾ oz {E}; 2 dashes cocoa bitters|Pour over ice and top with Guinness. Garnish with 2 mini marshmallows roasted on a toothpick.",
+"Spanish Harlem Old Fashioned|1 oz Attanasio; 1 oz mezcal; ½ oz {E}; 4 dashes cocoa bitters; small pinch of smoked salt|Garnish with an orange peel.",
+"Dirt Road|2 oz mezcal; 1 oz Earl Grey tea; 1 oz Queen olive brine|Shake with ice and pour into a martini glass. Garnish with two Queen olives.",
+"Better Ketchup|2 oz mezcal; ½ oz dry vermouth; ¾ oz ketchup; 2 pickled jalapeño slices; dash of celery salt|Put the jalapeño slices in a cocktail glass with large ice. Shake the rest and strain over; add the celery salt. Garnish with cucumber slices and two small celery sticks.",
+"Apple Mezcalini|2 oz mezcal; ½ oz dry vermouth; squeeze of ½ lime; 2 oz apple juice|Shake with ice and pour into a martini glass. Finish with a dash of {S}.",
+"Desert Rain|1½ oz mezcal; ¾ oz sweet vermouth; ½ oz dry vermouth; ¼ oz pickled jalapeño juice|Garnish with a lemon twist and a jalapeño slice.",
+"Smokin’ Red Head|2 oz mezcal; 1 oz ginger simple syrup or {D}; ¼ oz Campari; squeeze of ½ lemon; tonic to top|Shake with ice, strain and top with tonic. Garnish with pickled ginger and a moonshine cherry on a toothpick.",
+"Latin Legend|1 oz mezcal; 1 oz {M}; squeeze of ½ lime; ½ oz {E}|Shake with ice and pour over large ice. Garnish with a lime peel and a moonshine cherry on a toothpick.",
+"Stallion|1 oz mezcal; 1 oz {M}; 1 oz sweet vermouth; 2 dashes coco bitters|Stir with large ice. Garnish with an orange mane.",
+"Santa Cruz|1½ oz mezcal; 1½ oz Antica Formula; 1 cap {F}|Shake with ice and pour over a large ice cube. Garnish with an orange peel and a pineapple stick.",
+"Menthol|2 oz mezcal; ½ oz {F}; ½ oz Earl Grey simple syrup; squeeze of a lime wedge; 3 dashes orange bitters|Rub a mint sprig around the inside of the glass. Shake with ice and pour over crushed ice. Garnish with a mint leaf fan.",
+"Sweet Surrender|1 oz mezcal; 1 oz lemon juice; 1 oz simple syrup; 1–2 dashes aromatic bitters|Shake and serve over crushed ice.",
+"Mexitini|2 oz mezcal; ½ oz Cointreau; 1 oz dry vermouth; 2 jalapeño olives with a splash of juice|",
+"Black Mexican|2 oz mezcal; ¾ oz Kahlúa; 3 bourbon cherries|Pour over ice and stir. Add the cherries on a toothpick.",
+"Macho Libre|1½ oz reposado or mezcal; 1½ oz Antica Formula; ½ oz lemon or lime juice; 2 squirts orange bitters|Garnish with a roasted orange peel and an orange slice.",
+"Maserati|1 oz mezcal; 1 oz {F}; 1 oz Campari|Shake 20 seconds with ice and strain over ice.",
+"Mexican Mule|2 oz mezcal; ¾ oz {E}; squeeze of ½ lime; dash of bitters; ginger beer to top|Shake with ice and strain into a copper mug. Garnish with a lime wedge and a mint leaf bouquet.",
+"Mezcalita|2 oz mezcal; ½ lime (optional: add any fruit pulp for variety); 1 oz {E}|Shake with ice and pour over a salted-rim glass with ice.",
+"Latin Manhattan|1 oz mezcal; 1 oz añejo tequila; 1 oz sweet vermouth; 2 dashes cocoa bitters|Garnish with shaved dark chocolate and a bourbon cherry.",
+"Cherry Zip|1½ oz mezcal; 1 oz moonshine cherry juice; ½ oz amaretto; squeeze of ½ lemon; ¼ tsp chili flakes; 6 cranberries, juiced|Shake with ice. Fill half the glass with crushed ice, strain over, then add more crushed ice. Garnish with a mint fan.",
+"Sun Kiss|1 oz mezcal; 1 oz tequila; ½ oz {M}; ½ oz {G}; 3 dashes orange bitters|Stir with ice and pour over a large cube. Garnish with an orange wheel."]],
+["Tequila",[
+"Reese’s Pieces|2 oz peanut butter tequila; ½ oz {E}; 4 dashes coco bitters|Stir with large ice.",
+"Bull Whip|1 oz tequila; 1 oz mezcal; ¾ oz St-Germain; squeeze of ½ lime; 3 dashes ginger bitters (winter-spice style: 1 dash {S})|Shake with ice and pour into a rocks glass over large ice. Garnish with an orange peel.",
+"Chubby Chaser|1 oz tequila; 1 oz {M}; ½ oz {F}|Shake with ice and pour over ice. Garnish with a lime wheel.",
+"Hella Nog (Death Flip) *|1 oz tequila; ½ oz Jägermeister; ½ oz {M}; ½ oz {E}; 1 dash coco bitters; 1 egg|Add all ingredients to an empty tin and shake to emulsify the egg. Add ice and shake 10–15 seconds. Pour into a coupe glass and garnish with nutmeg.",
+"Takes 2 to Mango|2 oz Sauza Gold tequila; ½ oz honey syrup; ¾ oz lime juice; ¼ oz {F}; 2 oz mango juice; 5 mint leaves|Shake with ice and pour over ice. Garnish with a mint fan.",
+"Cucumber Lime Margarita|2 oz tequila; 1 oz {G}; ¾ oz {E}; squeeze of ½ lime; ¼ baby cucumber|Slice the cucumber, saving one slice. Shake everything with ice and pour over ice in a glass rimmed with half salt, half celery salt. Garnish with the cucumber slice.",
+"Adult Palmer|2 oz tequila; 1 oz {E}; squeeze of ½ lemon; 2 oz cold water|Shake with ice and pour over ice. Garnish with a lemon slice.",
+"Cherry Tequila Sour *|2 oz tequila; 1 oz moonshine cherry juice; ½ oz orgeat; juice of ½ lemon; 1 egg white; 2–3 squirts {A}|Shake with ice and strain. Garnish with a cherry and a lemon peel.",
+"Betty Boop *|1½ oz tequila; ½ oz moonshine cherry juice; ½ oz sesame orgeat; squeeze of ½ lime; 1 egg white|Shake with ice and strain over ice in a salt-rimmed glass. Garnish with a lime wedge, a dash of bitters and a cherry.",
+"Matador|2 oz tequila; 1 oz {G}; 1 oz dry vermouth|Shake and strain over ice. Garnish with an orange peel.",
+"Rosita|1½ oz reposado tequila (100% agave is best); ½ oz Campari; ½ oz sweet vermouth; ½ oz dry vermouth; 1 dash {A}|Garnish with a lemon or orange twist.",
+"Siesta|1½ oz blanco tequila; ¾ oz lime juice; ½ oz grapefruit juice (or top with Fresca); ¾ oz simple syrup; ¼ oz Campari|Shake with ice and pour into a coupe. Garnish with a lime wheel.",
+"Lone Ranger|1½ oz blanco tequila; ½ oz lemon juice; ½ oz {E}; 2 oz sparkling rosé|Garnish with a lemon twist.",
+"Sombrero|2 oz tequila; ¼ oz Mexican vanilla; ½ oz cherry liqueur; squeeze of ½ lime; squeeze of ½ orange; cola to top|Shake with ice for 20 seconds. Garnish with an orange wheel and a cherry.",
+"Espresso Martini|1½ oz Hornitos Black Barrel Añejo; ½ oz coffee liqueur; ½ oz RumChata; 1 oz espresso; 2 dashes cocoa bitters|Shake vigorously and strain. Garnish with grated dark chocolate or an espresso bean and a small dash of cayenne pepper."]],
+["Bourbon",[
+"Juana Maple Fizz|1½ oz bourbon; squeeze of ½ lemon; ½ oz {M}; ¼ oz {D}; ½ oz maple syrup; 2 dashes orange bitters; champagne to top|Top with champagne. Garnish with an orange peel.",
+"Perfect Manhattan|2 oz bourbon; ½ oz sweet vermouth; ½ oz dry vermouth; 2 dashes aromatic bitters|Garnish with a cherry.",
+"Kentucky Sunshine|1 oz oak barrel bourbon; 1 oz aged rum; squeeze of ½ lemon; ¾ oz orgeat|Shake with ice and pour over ice. Garnish with a grapefruit peel.",
+"Spicy Rhapsody|1½ oz bourbon; ½ oz mezcal; ½ oz raspberry hot sauce; ½ oz {E}; ¼ oz dry vermouth; squeeze of ½ lime; squeeze of ½ lemon|Shake with ice and strain over crushed ice. Garnish with a mint leaf.",
+"Nashville Thrill|2 oz bourbon; 1 oz {G}; 2 dashes aromatic bitters|Top with ginger beer for a tall drink, or {D} for a short one.",
+"Georgia Peach|1½ oz bourbon; ½ oz mezcal; ¾ oz moonshine peach syrup; ½ oz {E}; ½ cap {F}; squeeze of ¼ lemon|Shake with ice and pour over crushed ice. Top with Coke. Garnish with smoked salt and a peach slice.",
+"Apple Cider Bourbon|2 oz bourbon; ½ oz {E}; squeeze of ½ lime; apple cider to top|Pour over ice or serve hot.",
+"Midnight Stinger|1 oz bourbon; 1 oz {F}; ¾ oz lemon juice; ¾ oz {E}|Shake with crushed ice, pour into a glass and top with more crushed ice. Garnish with mint.",
+"Sun Burn|1½ oz bourbon; ½ oz {M}; ½ oz {E}; 4 dashes cocoa bitters|Garnish with a small pinch of smoked salt and a burnt orange peel.",
+"Mint Julep|2 oz bourbon; ¾ oz Earl Grey simple syrup; ¼ oz {F}; 1 large mint leaf; 1 tsp mint jelly|Gently muddle the mint leaf with the syrup in a cocktail glass. Shake the bourbon, Fernet-Branca and mint jelly with ice. Pour over crushed ice and the muddled mint. Garnish with a fan of fresh mint.",
+"Southern Quencher|2 oz bourbon; 1 oz peach schnapps; ½ oz {E}; juice of ½ lemon; 2 squirts natural vanilla; cold Earl Grey tea to top|Garnish with a lemon peel twist.",
+"Bourbon Peach Smash|2 oz bourbon; 1 tsp peach jam; squeeze of ¼ lemon; ½ cap {F}|Shake with ice and strain into a rocks glass with large ice. Garnish with a peach slice and a mint leaf.",
+"Shake the Jaguar’s Tale|2 oz bourbon; ¾ oz lime juice; ¾ oz {M}; ½ oz {E}|Shake with ice and pour over large ice. Garnish with an inverted lime wheel.",
+"Royal with Cheese|1 oz bourbon; ½ oz {G}; 1 oz {M}; champagne to top|Garnish with cranberries and cheese on a toothpick.",
+"Holiday Nogg *|2 oz milk; 1 egg; 1 oz bourbon; 1 oz RumChata; ½ oz butter ripple schnapps; ½ oz amaretto|Shake together, add ice and shake again. Garnish with a dash of cinnamon and nutmeg."]],
+["Rye & Whisky",[
+"Algonquin|2 oz rye; ¾ oz dry vermouth; ¾ oz pineapple juice; ½ oz lavender simple syrup; 2 dashes {A}|",
+"Black Tea|1½ oz rye; ½ oz peach schnapps; ½ oz lemon juice; ¼ oz {E}; 2 dashes coco bitters; Guinness to top|Shake the first five with ice, strain into a tall glass with ice and top with Guinness.",
+"Brooklyn|2 oz rye; 1 oz dry vermouth; ¼ oz cherry whiskey; 1 dash {S} or {F}|Shake with ice and pour over large ice. Garnish with a cherry.",
+"Mama’s Boutique|2 oz rye; ½ oz maple syrup; 2–3 dashes {S} or 1 oz {M}|Garnish with an orange peel and a cinnamon stick.",
+"Remember the Maine|2 oz Two Rivers cherry rye; ¾ oz sweet vermouth; ¼ oz cherry liqueur; absinthe spray (or dry gin and Fernet-Branca)|Lightly spray absinthe into the glass and add a cherry. Shake the rye, vermouth and cherry liqueur with ice and strain in. Express lemon oil from a peel and discard.",
+"Whiskey Alexander|1 oz Two Rivers cherry rye; ½ oz RumChata; ½ oz crème de cacao|Shake with ice and strain into a martini glass. Garnish with nutmeg, dark chocolate shavings and a cherry.",
+"Apple Martini|1 oz Apple Crown Royal; 1 oz Crown Royal; ½ oz dry vermouth; ½ oz {M}; squeeze of ½ lime; 2 oz apple juice; 2 squirts ginger bitters|",
+"Green Tea Shooter|½ oz Crown Royal; ½ oz peach schnapps; squeeze of a lime wedge|Shake with ice and strain."]],
+["Scotch",[
+"Paris Between the Wars|¾ oz Scotch; ¾ oz Campari; ½ oz lemon juice; ½ oz {E}; ½ oz dry vermouth; ½ oz soda water|Shake with ice and top with soda water. Garnish with a lemon peel.",
+"Blood and Sand|¾ oz blended Scotch; ¾ oz sweet vermouth; ¾ oz Cherry Heering or moonshine cherry juice with two cranberries; ¾ oz fresh orange juice|Garnish with an orange twist.",
+"Anticryotic|2 oz Scotch; 1 oz {D}; 1 dash bitters|Stir with large ice. Garnish with a cherry wrapped in pickled ginger.",
+"Tropic Thunder|2 oz Scotch; 1 oz pineapple Malibu; ¼ oz {E}; 2 dashes orange bitters|Garnish with a pineapple wedge.",
+"Penicillin|2 oz Scotch; 1½ oz {D}; juice of one lemon wedge|Shake over ice. Garnish with a lemon peel roll. Option: top with ginger ale.",
+"Old Canada|2 oz Scotch; ½ oz pure maple syrup; 3 dashes {A}|Garnish with an orange peel."]],
+["Gin",[
+"LL Cool Gin|2 oz dry gin; 1 oz lavender simple syrup; 1 dash aromatic bitters; club soda to top|Garnish with a lemon wheel.",
+"Cranberry Gin Mule|2 oz gin; 2 oz cranberry juice; 5 dashes Angostura orange bitters; 4 oz ginger beer|Garnish with a rosemary sprig and a dried orange slice.",
+"Yayo|1½ oz gin; 1½ oz sweet vermouth; club soda to top|Serve over a large ice cube. Garnish with a lemon wheel.",
+"Orange Crush|2 oz dry gin; 2 oz sparkling rosé; ½ oz Campari; ½ oz {E}; juice of ½ lime; juice of ¼ orange|Shake with ice and pour over ice and orange slices in a large wine glass. Top with sparkling rosé. Garnish with a strawberry.",
+"Jasmine|1½ oz gin; ¼ oz {G}; ¼ oz Campari; ¼ oz {E}; juice of ½ lemon|Shake with ice and pour over a large ice cube. Garnish with an orange peel twist.",
+"Tinto de Verano|1 oz gin; 2 oz red wine; ¾ oz sweet vermouth; squeeze of ¼ lemon; soda to top|Add to ice and stir. Garnish with a lemon wheel.",
+"Purple Heart|2 oz Empress gin; 1 tbsp ginger jam|Shake with ice and strain into a coupe. Garnish with a twisted lemon peel.",
+"Bicycle Thief|1½ oz gin; 1½ oz Campari or {M}; juice of ½ lemon; ¾ oz {E}; Fresca to top|Shake with ice and pour into a tall glass with ice.",
+"Mama Groni|1 oz gin; 1 oz {M}; ½ oz dry vermouth; ½ oz sweet vermouth|Shake with ice and pour over a large ice cube. Garnish with an orange peel.",
+"Beansnsteans Martini|2 oz gin or mezcal; 1 oz {M}; 1 oz dry vermouth|Shake with ice. Garnish with an expressed orange peel, an expressed lemon peel and a black olive on a toothpick.",
+"Rosemary Negroni Sour *|1 oz gin; 1 oz Campari; ½ oz sweet vermouth; ½ oz {M}; ½ oz {E}; juice of ½ lemon; 1 egg|Light a rosemary sprig on fire and cover with a cocktail glass to capture the smoke. Add all ingredients to a shaker. Garnish with the smoked rosemary.",
+"Byron’s Suissesse *|½ oz gin; ½ oz {F}; ¼ oz orgeat; 1 oz RumChata; 1 egg white|Shake and strain. Froth and float ¼ oz peppermint schnapps and ½ oz Irish cream. Garnish with nutmeg.",
+"Mama Tiki Fizz *|2 oz gin; juice of ½ lemon; 1 tbsp ginger jam or 1 oz ginger liqueur; ½ oz orgeat; 1 egg white|First add 2 oz soda water and ½ oz Mama bitters (or 1½ oz {M}) to a tall glass and freeze it. Shake the rest vigorously, then strain into the frozen glass with ice. Garnish with moonshine cherries."]],
+["Rum, Vodka & More",[
+"Glitz and Glamour|2 oz rum; juice of ½ lime; ½ oz St-Germain; ¼ oz {E}; 2 dashes ginger bitters|",
+"My Tai|2 oz spiced rum; ½ oz orange liqueur; ¾ oz orgeat; juice of ½ lime|Shake with ice and pour over pebble ice. Float ¼ oz Malibu and ¼ oz {M} on top. Garnish with a pineapple spear.",
+"Old Molasses|1 oz Bundaberg rum; 1 oz bourbon; 1 tbsp simple syrup; 3 dashes bitters|Garnish with an orange peel.",
+"Hawaiian Negroni|1½ oz Malibu; 1 oz Campari; ½ oz sweet vermouth|Garnish with pineapple.",
+"Maria Molé|1½ oz cognac; 1¼ oz dry vermouth; ¼ oz {D}|Stir with ice and strain over large ice. Garnish with a sprinkle of smoked salt and a moonshine peach slice.",
+"Shaftiki|1 oz vodka; 1 oz Kahlúa; 2 oz espresso; 1 oz pineapple juice|",
+"Izzy B’s Peach Tea (makes two)|1 heaping tbsp peach jam; 2 oz {E}; 2 squirts orange bitters; 1 capful {F}; ginger ale to top|Shake with ice until icy cold and strain into two glasses with ice. Garnish with a peach slice.",
+"Tropical Volcano * (makes two)|2 oz orange juice; juice of 1 lemon wedge; 2 oz lime cordial; 1 tbsp ginger jam; ⅓ baby cucumber, sliced; 1 egg|Fill two tall glasses halfway with ice; add to each 3 dashes {A}, 3 dashes orange bitters and 1 oz ginger beer, then freeze. Shake the rest well with a scoop of ice and strain in. Garnish with 1 tsp cherry syrup and three thin apple slices.",
+"Cream Soda Pop Shot|1 oz Captain Morgan Spiced; 1 oz Fresca|Pour into a 2 oz shooter glass, bang it on the table and shoot it!",
+"Chair Lift|⅓ peppermint schnapps; ⅓ cherry whiskey; ⅓ Goldschläger|Layer in a shot glass. Top with one drip of cocoa bitters."]]
+];
+function x(s){for(var k in R)s=s.split(k).join(R[k]);return s}
+function cl(i){var Q="[\\d½¼¾⅓⅛⅔.–\\-\\/\\s]+";
+i=i.replace(/\s*\([^)]*\)/g,"");
+i=i.replace(/^(?:juice|squeeze) of (?:a |one |1 |[\d½¼¾⅓⅛]+ )?(\w+)(?: wedge)?$/,"$1 juice");
+i=i.replace(/ to top$/,"").replace(/^(?:dab|dash) of /,"");
+if(/^[\d½¼¾⅓⅛⅔]/.test(i))i=i.replace(new RegExp("^"+Q+"(?:heaping )?(?:oz|tbsp|tsp|capful|cap|dashes|dash|squirts|squirt)?\\s*(?:of )?"),"");
+i=i.replace(new RegExp("\\bor "+Q+"(?:oz|tbsp|tsp)?\\s*","g"),"or ");
+i=i.replace(/, (?:juiced|sliced)$/,"").replace(/ with (?:a splash of juice|two cranberries)/,"").replace(" over ice","").replace("large mint","mint");
+return i.trim()}
+var m="",n="";
+C.forEach(function(c,i){n+='<a href="#s'+i+'">'+c[0]+'</a>';m+='<section id="s'+i+'"><h2>'+c[0]+'</h2><div class="g">';
+c[1].forEach(function(r){var p=x(r).split("|");m+='<div class="d"><h3>'+p[0].replace(" (makes two)","")+'</h3><p class="i">'+p[1].split("; ").map(cl).join(" · ")+'</p></div>'});
+m+='</div></section>'});
+document.getElementById("menu").innerHTML=m;document.getElementById("nav").innerHTML=n;
+</script></body></html>
